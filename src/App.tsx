@@ -242,11 +242,6 @@ export default function App() {
           AQUI
         </Draggable>
 
-        <Draggable className="portrait-wrap group-poster" label="Cartaz dos veteranos">
-          <div className="tape tape-top" />
-          <span className="photo-credit">SEUS FUTUROS VETERANOS</span>
-        </Draggable>
-
         <h1 className="hero-title" id="hero-title" aria-label="Prazer, somos seus veteranos">
           <span className="line line-one">PRAZER,</span>
           <span className="line line-two">SOMOS</span>
