@@ -204,15 +204,18 @@
   white-space: nowrap;
   transform: rotate(-8deg);
 }
-.seven-mark {
-  height: 100%;
+.group-poster::before {
+  content: 'OS VETERANOS';
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   color: var(--acid);
-  font: 33rem/.8 'Anton';
-  letter-spacing: -.1em;
-  text-shadow: 9px 10px 0 var(--ink);
-  transform: rotate(5deg);
+  font: clamp(3rem, 7vw, 7rem)/.8 'Anton';
+  letter-spacing: -.04em;
+  text-align: center;
+  text-shadow: 7px 8px 0 var(--ink);
+  transform: rotate(-5deg);
 }
 .group-poster .photo-credit {
   position: absolute;
@@ -656,6 +659,13 @@
 .member-spread.is-visible .member-scrawl path { animation: draw-line 1s 1.12s ease-out forwards; }
 .member-spread.is-visible .member-symbol { animation: collage-symbol-in .5s 1.05s forwards; }
 
+.member-gustavo {
+  --spread-bg: #f3c7d6;
+  --spread-ink: #191317;
+  --spread-pop: #e52617;
+  --spread-second: #5631a5;
+}
+
 .member-paulo {
   --spread-bg: #1745d1;
   --spread-ink: #0b0b0a;
@@ -670,10 +680,10 @@
 .member-paulo .member-symbol { left: 3%; }
 
 .member-marina {
-  --spread-bg: #f3c7d6;
-  --spread-ink: #191317;
-  --spread-pop: #e52617;
-  --spread-second: #5631a5;
+  --spread-bg: #eee9df;
+  --spread-ink: #11110f;
+  --spread-pop: #ff4d18;
+  --spread-second: #1745d1;
 }
 .member-marina .cutout-one { left: 42%; top: 11%; width: 38vw; transform: translateY(130px) rotate(-3deg); }
 .member-marina .cutout-two { left: 8%; right: auto; bottom: 7%; transform: translateX(-120px) rotate(9deg); }
@@ -707,11 +717,11 @@
   --spread-pop: #1745d1;
   --spread-second: #ff4d18;
 }
-.member-bea .cutout-one { left: 13%; top: 10%; transform: translateX(-130px) rotate(6deg); }
-.member-bea .cutout-two { right: 8%; top: 13%; bottom: auto; transform: translateY(-100px) rotate(-5deg); }
-.member-bea .member-name { top: 47%; left: 44%; font-size: 25vw; }
-.member-bea .member-copy-placeholder { top: auto; bottom: 8%; left: 6%; }
-.member-bea .member-stamp { top: auto; bottom: 12%; right: 25%; }
+.member-bea .cutout-one { left: 48%; top: 12%; width: 32vw; transform: translateX(0) rotate(5deg); }
+.member-bea .cutout-two { right: 5%; top: 16%; bottom: auto; transform: translateY(-100px) rotate(-5deg); }
+.member-bea .member-name { top: 60%; left: 4%; font-size: 16vw; z-index: 2; }
+.member-bea .member-copy-placeholder { top: auto; bottom: 8%; left: 5%; }
+.member-bea .member-stamp { top: auto; bottom: 12%; right: 8%; }
 
 .member-victor {
   --spread-bg: #0f1010;
@@ -745,6 +755,35 @@
 .member-amanda .member-copy-placeholder { left: 5%; top: 16%; }
 .member-amanda .member-stamp { right: 4%; top: 16%; }
 .member-amanda .member-scrawl { right: 4%; top: 42%; }
+
+.member-gege .member-name {
+  top: 54%;
+  left: 4%;
+  z-index: 2;
+  font-size: 17vw;
+}
+.member-gege .resenha-carousel {
+  right: 5%;
+  bottom: 8%;
+  width: min(28vw, 340px);
+}
+.member-bea .resenha-carousel {
+  right: 5%;
+  left: auto;
+  top: auto;
+  bottom: 9%;
+  width: min(28vw, 340px);
+}
+.member-paulo .resenha-carousel {
+  left: 4%;
+  bottom: 5%;
+  width: min(27vw, 330px);
+}
+.member-marina .resenha-carousel {
+  right: 5%;
+  bottom: 7%;
+  width: min(27vw, 330px);
+}
 
 .member-quote {
   margin: 14px 0 8px;
@@ -1159,7 +1198,6 @@ footer div { display: flex; gap: 20px; text-decoration: underline; }
   .portrait-wrap { width: 58vw; left: 27%; top: 12%; }
   .portrait-wrap img { height: 52vh; min-height: 390px; }
   .group-poster { height: 52vh; min-height: 390px; }
-  .seven-mark { font-size: 70vw; }
   .hero-title { top: 27%; font-size: 24vw; line-height: .78; }
   .line-one { left: 4%; }
   .line-two { left: 15%; }
@@ -1251,6 +1289,23 @@ footer div { display: flex; gap: 20px; text-decoration: underline; }
   .member-scrawl { display: none; }
   .member-symbol { font-size: 5rem; left: 3%; bottom: 23%; }
   .member-gege::before { inset: 0 55% 0 0; }
+  .member-gege .member-name {
+    top: 64%;
+    left: 3%;
+    z-index: 2;
+    font-size: 18vw;
+  }
+  .member-bea .member-name {
+    top: 64%;
+    left: 3%;
+    z-index: 2;
+    font-size: 17vw;
+  }
+  .member-bea .cutout-one {
+    left: 28%;
+    top: 17%;
+    width: 62vw;
+  }
 
   .resenha-carousel,
   .member-paulo .resenha-carousel,

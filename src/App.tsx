@@ -100,7 +100,7 @@ function MemberSpread({
       <div className="member-masthead">
         <span>OS VETERANOS / {number}</span>
         <span>CONHEÇA QUEM VEIO ANTES</span>
-        <span>{number} / 07</span>
+        <span>{number} / 05</span>
       </div>
 
       <div className="member-photo cutout-one">
@@ -209,7 +209,7 @@ export default function App() {
 
         <p className="issue-tag">
           APRESENTAÇÃO DOS VETERANOS<br />
-          07 PESSOAS / 07 PERFIS
+          05 PESSOAS / 05 PERFIS
         </p>
 
         <button
@@ -244,7 +244,6 @@ export default function App() {
 
         <Draggable className="portrait-wrap group-poster" label="Cartaz dos veteranos">
           <div className="tape tape-top" />
-          <div className="seven-mark">7</div>
           <span className="photo-credit">SEUS FUTUROS VETERANOS</span>
         </Draggable>
 
@@ -263,7 +262,7 @@ export default function App() {
 
         <div className="hero-bottom">
           <p>
-            SETE VETERANOS, ALGUMAS HISTÓRIAS<br />
+            CINCO VETERANOS, ALGUMAS HISTÓRIAS<br />
             E VOCÊS PRESTES A ESCOLHER SEUS BIXOS.
           </p>
 
@@ -335,8 +334,8 @@ export default function App() {
         </h2>
 
         <div>
-          <span> 6 VETERANOS. DIFERENTES PERSONALIDADE.</span>
-          <b>07 / 07</b>
+          <span> 5 VETERANOS. DIFERENTES PERSONALIDADES.</span>
+          <b>05 / 05</b>
         </div>
 
         <div className="intro-arrow" aria-hidden="true">↓</div>

@@ -1,5 +1,6 @@
 import gustavoPhoto from './assets/gustavo.jpg'
 import pauloPhoto from './assets/paulo.jpg'
+import charliePhoto from './assets/charlie.jpg'
 import miguelPhoto from './assets/miguel.jpeg'
 import bistecaPhoto from './assets/bisteca.jpg'
 import gustavoCharlie from './assets/gustavo$charlie.jpeg'
@@ -41,6 +42,20 @@ export const collectivePhotos: ResenhaPhoto[] = [
 
 export const members: Member[] = [
   {
+    name: 'Paulo',
+    nicknames: ['PAULADA', 'ARANHA'],
+    notes: ['PAULADA', 'ARANHA'],
+    style: 'paulo',
+    photo: pauloPhoto,
+    gallery: [
+      { src: babasPaulada, caption: 'BABAS & PAULADA' },
+      { src: pauloGustavo, caption: 'PAULO & GUSTAVO' },
+    ],
+    description: 'Um pouco sobre Paulo ainda vem por aí.',
+    quote: '',
+    placeholder: false,
+  },
+  {
     name: 'Gustavo',
     nicknames: ['MOTOCA'],
     notes: ['VETERANO', 'RJ', 'MOTOCA'],
@@ -52,20 +67,6 @@ export const members: Member[] = [
       { src: pauloGustavo, caption: 'PAULO & GUSTAVO' },
     ],
     description: 'Um pouco sobre Gustavo ainda vem por aí.',
-    quote: '',
-    placeholder: false,
-  },
-  {
-    name: 'Paulo',
-    nicknames: ['PAULADA', 'ARANHA'],
-    notes: ['PAULADA', 'ARANHA'],
-    style: 'paulo',
-    photo: pauloPhoto,
-    gallery: [
-      { src: babasPaulada, caption: 'BABAS & PAULADA' },
-      { src: pauloGustavo, caption: 'PAULO & GUSTAVO' },
-    ],
-    description: 'Um pouco sobre Paulo ainda vem por aí.',
     quote: '',
     placeholder: false,
   },
@@ -102,34 +103,13 @@ export const members: Member[] = [
     nicknames: ['KIRK', 'CHARLIE'],
     notes: ['KIRK', 'CHARLIE'],
     style: 'bea',
-    photo: null,
+    photo: charliePhoto,
     gallery: [
+      { src: charliePhoto, caption: 'CHARLIE' },
       { src: gustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
     ],
     description: 'Kirk ou Charlie? A apresentação está só começando.',
     quote: '',
     placeholder: false,
-  },
-  {
-    name: '---',
-    nicknames: [],
-    notes: ['NOVO VETERANO'],
-    style: 'victor',
-    photo: null,
-    gallery: [],
-    description: '---.',
-    quote: '',
-    placeholder: true,
-  },
-  {
-    name: '---',
-    nicknames: [],
-    notes: ['NOVO VETERANO'],
-    style: 'amanda',
-    photo: null,
-    gallery: [],
-    description: '---.',
-    quote: '',
-    placeholder: true,
   },
 ]
