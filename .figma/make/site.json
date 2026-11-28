@@ -1,0 +1,10 @@
+{
+  "description": "Explore a dynamic editorial collage experience for design lovers, blending vivid photos, textures, and expressive typography into an interactive zine-inspired showcase.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
