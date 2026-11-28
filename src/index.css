@@ -945,10 +945,119 @@
   z-index: 8;
 }
 
-.member-paulo .resenha-carousel { right: auto; left: 4%; bottom: 14%; transform: rotate(-3deg); }
-.member-marina .resenha-carousel { right: 6%; bottom: 8%; transform: rotate(-2deg); }
-.member-gege .resenha-carousel { right: 4%; bottom: 10%; transform: rotate(4deg); }
-.member-bea .resenha-carousel { right: auto; left: 30%; top: 14%; bottom: auto; transform: rotate(-3deg); }
+.member-copy-placeholder {
+  z-index: 12;
+}
+
+.member-gustavo .cutout-one {
+  left: 34%;
+  top: 15%;
+  width: 34vw;
+  height: 58%;
+}
+.member-gustavo .member-name {
+  top: 39%;
+  left: 16%;
+  z-index: 5;
+  font-size: 14vw;
+}
+.member-gustavo .member-copy-placeholder {
+  left: 4%;
+  top: 16%;
+}
+.member-gustavo .resenha-carousel {
+  right: 4%;
+  bottom: 7%;
+  width: min(25vw, 300px);
+  transform: rotate(3deg);
+}
+.member-gustavo .cutout-two {
+  right: 5%;
+  top: 15%;
+  bottom: auto;
+  width: 17vw;
+  height: 25%;
+}
+
+.member-paulo .cutout-one {
+  left: 8%;
+  top: 16%;
+  width: 32vw;
+  height: 57%;
+}
+.member-paulo .member-name {
+  left: 37%;
+  top: 37%;
+  z-index: 5;
+  font-size: 14vw;
+}
+.member-paulo .member-copy-placeholder {
+  right: 4%;
+  top: 16%;
+  width: 165px;
+}
+.member-paulo .cutout-two {
+  right: 4%;
+  top: 31%;
+  bottom: auto;
+  width: 17vw;
+  height: 22%;
+}
+.member-paulo .resenha-carousel {
+  right: 4%;
+  left: auto;
+  bottom: 7%;
+  width: min(25vw, 300px);
+  transform: rotate(-3deg);
+}
+
+.member-marina .resenha-carousel {
+  right: 5%;
+  bottom: 7%;
+  width: min(25vw, 300px);
+  transform: rotate(-2deg);
+}
+.member-gege .resenha-carousel {
+  right: 5%;
+  bottom: 8%;
+  width: min(25vw, 300px);
+  transform: rotate(4deg);
+}
+
+.member-bea .cutout-one {
+  left: 52%;
+  top: 12%;
+  width: 30vw;
+  height: 54%;
+}
+.member-bea .member-name {
+  top: 52%;
+  left: 4%;
+  z-index: 5;
+  font-size: 14vw;
+}
+.member-bea .member-copy-placeholder {
+  left: 4%;
+  top: 16%;
+  bottom: auto;
+  width: 175px;
+}
+.member-bea .cutout-two {
+  left: 5%;
+  right: auto;
+  top: auto;
+  bottom: 9%;
+  width: 17vw;
+  height: 23%;
+}
+.member-bea .resenha-carousel {
+  right: 4%;
+  left: auto;
+  top: auto;
+  bottom: 7%;
+  width: min(24vw, 290px);
+  transform: rotate(-3deg);
+}
 
 .collective-section {
   position: relative;
