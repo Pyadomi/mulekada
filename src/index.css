@@ -675,7 +675,8 @@
 .member-paulo .cutout-one { left: 8%; width: 36vw; transform: translateX(-140px) rotate(-7deg); }
 .member-paulo .cutout-two { right: 11%; bottom: 11%; transform: translateY(130px) rotate(7deg); }
 .member-paulo .member-name { left: 34%; top: 34%; }
-.member-paulo .member-copy-placeholder { left: auto; right: 6%; top: 18%; transform: translateY(-100px) rotate(5deg); }
+.member-paulo .member-copy-placeholder {left: 7%; right: auto; top: 41%; transform: translateY(0) rotate(-4deg);
+}
 .member-paulo .member-notes { left: 52%; bottom: 9%; }
 .member-paulo .member-symbol { left: 3%; }
 
