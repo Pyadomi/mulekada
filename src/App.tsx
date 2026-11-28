@@ -1,7 +1,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import gustavoPhoto from './assets/gustavo.jpg'
-import pauloPhoto from './assets/paulo.jpg'
+import { members, collectivePhotos, type Member } from './members'
+import { ResenhaCarousel } from './ResenhaCarousel'
+import { CollectiveGallery } from './CollectiveGallery'
 
 type Position = { x: number; y: number }
 
@@ -49,77 +50,24 @@ function Draggable({
   )
 }
 
-const members = [
-  {
-    name: 'Gustavo',
-    nickname: 'GUSTAVO',
-    notes: ['VETERANO', 'RJ', 'MOTOCA'],
-    style: 'gustavo',
-    photo: gustavoPhoto,
-    description: 'Um pouco sobre Gustavo ainda vem por aí.',
-    placeholder: false,
-  },
-  {
-    name: 'Paulo',
-    nickname: 'PAULO',
-    notes: ['PAULADA', 'ARANHA'],
-    style: 'paulo',
-    photo: pauloPhoto,
-    description: 'Um pouco sobre Paulo ainda vem por aí.',
-    placeholder: false,
-  },
-  {
-    name: ' Camilo',
-    nickname: 'BISTECA',
-    notes: ['BISTECA', 'ANDER'],
-    style: 'marina',
-    photo: null,
-    description: 'Bisteca ou Ander? Primeiro vocês vão ter que conhecer a figura.',
-    placeholder: false,
-  },
-  {
-    name: 'Miguel',
-    nickname: 'BAHABAS',
-    notes: ['BAHABAS', 'BABAS'],
-    style: 'gege',
-    photo: null,
-    description: 'Bahabas, Babas... os apelidos já dão uma pista.',
-    placeholder: false,
-  },
-  {
-    name: 'Gabriel',
-    nickname: 'KIRK',
-    notes: ['KIRK', 'CHARLIE'],
-    style: 'bea',
-    photo: null,
-    description: 'Kirk ou Charlie? A apresentação está só começando.',
-    placeholder: false,
-  },
-  {
-    name: '---',
-    nickname: 'EM BREVE',
-    notes: ['NOVO VETERANO'],
-    style: 'victor',
-    photo: null,
-    description: '---.',
-    placeholder: true,
-  },
-  {
-    name: '---',
-    nickname: 'EM BREVE',
-    notes: ['NOVO VETERANO'],
-    style: 'amanda',
-    photo: null,
-    description: '---.',
-    placeholder: true,
-  },
-]
+function spreadVars(style: string): { bg: string; ink: string; accent: string; second: string } {
+  const map: Record<string, { bg: string; ink: string; accent: string; second: string }> = {
+    gustavo: { bg: '#eee9df', ink: '#11110f', accent: '#ff4d18', second: '#1745d1' },
+    paulo: { bg: '#1745d1', ink: '#0b0b0a', accent: '#e9ff28', second: '#ffebe0' },
+    marina: { bg: '#f3c7d6', ink: '#191317', accent: '#e52617', second: '#5631a5' },
+    gege: { bg: '#d8d5c8', ink: '#111', accent: '#ff521b', second: '#263ed0' },
+    bea: { bg: '#e9ff28', ink: '#111', accent: '#1745d1', second: '#ff4d18' },
+    victor: { bg: '#0f1010', ink: '#f0eadf', accent: '#ff4d18', second: '#e9ff28' },
+    amanda: { bg: '#ff4d18', ink: '#111', accent: '#f0eadf', second: '#e9ff28' },
+  }
+  return map[style] ?? map.gustavo
+}
 
 function MemberSpread({
   member,
   index,
 }: {
-  member: (typeof members)[number]
+  member: Member
   index: number
 }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -138,6 +86,8 @@ function MemberSpread({
   }, [])
 
   const number = String(index + 1).padStart(2, '0')
+  const vars = spreadVars(member.style)
+  const hasGallery = member.gallery.length > 0 && !member.placeholder
 
   return (
     <section
@@ -212,11 +162,27 @@ function MemberSpread({
       <div className="member-copy-placeholder">
         <span>{member.placeholder ? 'FALTA APRESENTAR' : 'PRAZER, ESSE SOU EU'}</span>
         <p>{member.description}</p>
+        {member.quote && (
+          <blockquote className="member-quote">
+            <span>"</span>
+            {member.quote}
+          </blockquote>
+        )}
         <div />
         <div />
         <div />
         <small>{member.placeholder ? 'APRESENTAÇÃO EM BREVE' : 'PERSONALIDADE, HISTÓRIAS E CURIOSIDADES EM BREVE'}</small>
       </div>
+
+      {hasGallery && (
+        <ResenhaCarousel
+          photos={member.gallery}
+          accent={vars.accent}
+          ink={vars.ink}
+          bg={vars.bg}
+          second={vars.second}
+        />
+      )}
 
       <div className="member-scrawl" aria-hidden="true">
         <svg viewBox="0 0 220 130">
@@ -433,6 +399,22 @@ export default function App() {
           </strong>
           <div className="sound-wave" aria-hidden="true">||||||||||||</div>
         </article>
+      </section>
+
+      <section className="collective-section">
+        <div className="collective-heading">
+          <p>[ 04 — TODO JUNTO, MISTURADO ]</p>
+          <h2>
+            A TURMA<br />
+            <span>INTEIRA.</span>
+          </h2>
+          <p className="collective-sub">
+            UM ÁLBUM DE RECORTES, FITAS E MOMENTOS QUE A GENTE
+            JUNTOU NESSE TEMPO TODO.
+          </p>
+        </div>
+
+        <CollectiveGallery photos={collectivePhotos} />
       </section>
 
       <section className="finale" id="final">
