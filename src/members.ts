@@ -1,15 +1,30 @@
-import gustavoPhoto from './assets/gustavo.jpg'
-import pauloPhoto from './assets/paulo.jpg'
-import charliePhoto from './assets/charlie.jpg'
-import miguelPhoto from './assets/miguel.jpeg'
-import bistecaPhoto from './assets/bisteca.jpg'
-import gustavoCharlie from './assets/gustavo$charlie.jpeg'
-import camiloGustavo from './assets/camilo&gustavo.jpeg'
-import babasPaulada from './assets/babas&paulada$r.jpeg'
-import babas1 from './assets/babas1.jpeg'
-import babas2 from './assets/babas2.jpeg'
-import pauloGustavo from './assets/pauo&gustavo.JPG'
-import editorialPortrait from './assets/editorial-portrait.png'
+import pauloPhoto from './assets/paulo/boas/paulo.jpg'
+import gustavoPhoto from './assets/gustavo/boas/gustavo.jpg'
+import bistecaPhoto from './assets/camilo/boas/bisteca.jpg'
+import miguelPhoto from './assets/miguel/boas/miguel.jpeg'
+import charliePhoto from './assets/gabriel/boas/charlie.jpg'
+
+import pauloBabasPaulada from './assets/paulo/zoadas/babas_paulada.jpeg'
+import pauloPauloGustavo from './assets/paulo/zoadas/paulo_gustavo.JPG'
+
+import gustavoGustavoCharlie from './assets/gustavo/zoadas/gustavo_charlie.jpeg'
+import gustavoCamiloGustavo from './assets/gustavo/zoadas/camilo_gustavo.jpeg'
+import gustavoPauloGustavo from './assets/gustavo/zoadas/paulo_gustavo.JPG'
+
+import camiloCamiloGustavo from './assets/camilo/zoadas/camilo_gustavo.jpeg'
+
+import miguelBabas1 from './assets/miguel/zoadas/babas1.jpeg'
+import miguelBabas2 from './assets/miguel/zoadas/babas2.jpeg'
+import miguelBabasPaulada from './assets/miguel/zoadas/babas_paulada.jpeg'
+
+import gabrielCharlie from './assets/gabriel/zoadas/charlie.jpg'
+import gabrielGustavoCharlie from './assets/gabriel/zoadas/gustavo_charlie.jpeg'
+
+import editorialPortrait from './assets/coletivas/editorial-portrait.png'
+import collectiveCamiloGustavo from './assets/coletivas/camilo_gustavo.jpeg'
+import collectiveGustavoCharlie from './assets/coletivas/gustavo_charlie.jpeg'
+import collectiveBabasPaulada from './assets/coletivas/babas_paulada.jpeg'
+import collectivePauloGustavo from './assets/coletivas/paulo_gustavo.JPG'
 
 export type ResenhaPhoto = {
   src: string
@@ -29,10 +44,10 @@ export type Member = {
 }
 
 export const collectivePhotos: ResenhaPhoto[] = [
-  { src: camiloGustavo, caption: 'CAMILO & GUSTAVO' },
-  { src: gustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
-  { src: babasPaulada, caption: 'BABAS & PAULADA' },
-  { src: pauloGustavo, caption: 'PAULO & GUSTAVO' },
+  { src: collectiveCamiloGustavo, caption: 'CAMILO & GUSTAVO' },
+  { src: collectiveGustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
+  { src: collectiveBabasPaulada, caption: 'BABAS & PAULADA' },
+  { src: collectivePauloGustavo, caption: 'PAULO & GUSTAVO' },
   { src: editorialPortrait, caption: 'REDACAO' },
   { src: miguelPhoto, caption: 'BABAS SOZINHO' },
   { src: gustavoPhoto, caption: 'O GUSTAVO' },
@@ -48,8 +63,8 @@ export const members: Member[] = [
     style: 'paulo',
     photo: pauloPhoto,
     gallery: [
-      { src: babasPaulada, caption: 'BABAS & PAULADA' },
-      { src: pauloGustavo, caption: 'PAULO & GUSTAVO' },
+      { src: pauloBabasPaulada, caption: 'BABAS & PAULADA' },
+      { src: pauloPauloGustavo, caption: 'PAULO & GUSTAVO' },
     ],
     description: 'Um pouco sobre Paulo ainda vem por aí.',
     quote: '',
@@ -62,9 +77,9 @@ export const members: Member[] = [
     style: 'gustavo',
     photo: gustavoPhoto,
     gallery: [
-      { src: gustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
-      { src: camiloGustavo, caption: 'CAMILO & GUSTAVO' },
-      { src: pauloGustavo, caption: 'PAULO & GUSTAVO' },
+      { src: gustavoGustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
+      { src: gustavoCamiloGustavo, caption: 'CAMILO & GUSTAVO' },
+      { src: gustavoPauloGustavo, caption: 'PAULO & GUSTAVO' },
     ],
     description: 'Um pouco sobre Gustavo ainda vem por aí.',
     quote: '',
@@ -77,7 +92,7 @@ export const members: Member[] = [
     style: 'marina',
     photo: bistecaPhoto,
     gallery: [
-      { src: camiloGustavo, caption: 'CAMILO & GUSTAVO' },
+      { src: camiloCamiloGustavo, caption: 'CAMILO & GUSTAVO' },
     ],
     description: 'Bisteca ou Ander? Primeiro vocês vão ter que conhecer a figura.',
     quote: '',
@@ -90,9 +105,9 @@ export const members: Member[] = [
     style: 'gege',
     photo: miguelPhoto,
     gallery: [
-      { src: babas1, caption: 'BABAS' },
-      { src: babas2, caption: 'BABAS DE NOVO' },
-      { src: babasPaulada, caption: 'BABAS & PAULADA' },
+      { src: miguelBabas1, caption: 'BABAS' },
+      { src: miguelBabas2, caption: 'BABAS DE NOVO' },
+      { src: miguelBabasPaulada, caption: 'BABAS & PAULADA' },
     ],
     description: 'Bahabas, Babas... os apelidos já dão uma pista.',
     quote: '',
@@ -105,8 +120,8 @@ export const members: Member[] = [
     style: 'bea',
     photo: charliePhoto,
     gallery: [
-      { src: charliePhoto, caption: 'CHARLIE' },
-      { src: gustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
+      { src: gabrielCharlie, caption: 'CHARLIE' },
+      { src: gabrielGustavoCharlie, caption: 'GUSTAVO & CHARLIE' },
     ],
     description: 'Kirk ou Charlie? A apresentação está só começando.',
     quote: '',
