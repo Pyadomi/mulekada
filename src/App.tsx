@@ -6,6 +6,84 @@ import { CollectiveGallery } from './CollectiveGallery'
 
 type Position = { x: number; y: number }
 
+function useScrollReveal() {
+  const ref = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed')
+          observer.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.18 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return ref
+}
+
+function useScrollProgress() {
+  const [progress, setProgress] = useState(0)
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? window.scrollY / max : 0)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return progress
+}
+
+function useScrollParallax(strength: number) {
+  const ref = useRef<HTMLElement | null>(null)
+  const [offset, setOffset] = useState(0)
+  useEffect(() => {
+    const onScroll = () => {
+      const el = ref.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const viewportCenter = window.innerHeight / 2
+      const elementCenter = rect.top + rect.height / 2
+      setOffset((elementCenter - viewportCenter) * strength)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [strength])
+  return { ref, offset }
+}
+
+function RevealSection({
+  children,
+  className = '',
+  id,
+  as: Tag = 'section',
+  revealClass = '',
+}: {
+  children: React.ReactNode
+  className?: string
+  id?: string
+  as?: 'section' | 'div'
+  revealClass?: string
+}) {
+  const ref = useScrollReveal()
+  return (
+    <Tag
+      ref={ref as React.RefObject<HTMLElement>}
+      className={`${className} ${revealClass} scroll-reveal`}
+      id={id}
+    >
+      {children}
+    </Tag>
+  )
+}
+
 function Draggable({
   children,
   className = '',
@@ -199,9 +277,15 @@ function MemberSpread({
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [remixed, setRemixed] = useState(false)
+  const scrollProgress = useScrollProgress()
+  const heroParallax = useScrollParallax(-0.15)
 
   return (
     <main className={`site-shell ${remixed ? 'is-remixed' : ''}`}>
+      <div className="scroll-progress" aria-hidden="true" style={{ '--scroll-progress': `${scrollProgress * 100}%` } as React.CSSProperties}>
+        <div className="scroll-progress-bar" />
+      </div>
+
       <header className="topbar">
         <a className="wordmark" href="#top" aria-label="Início">
           NÓS<span>!</span>
@@ -229,31 +313,38 @@ export default function App() {
         </nav>
       </header>
 
-      <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="registration-mark top-left">+</div>
-        <div className="registration-mark bottom-right">+</div>
+      <section
+        ref={heroParallax.ref as React.RefObject<HTMLElement>}
+        className="hero"
+        id="top"
+        aria-labelledby="hero-title"
+      >
+        <div className="hero-parallax-layer" style={{ transform: `translateY(${heroParallax.offset}px)` }}>
+          <div className="registration-mark top-left">+</div>
+          <div className="registration-mark bottom-right">+</div>
 
-        <p className="vertical-note">VETERANOS / CALOUROS / FACULDADE</p>
+          <p className="vertical-note">VETERANOS / CALOUROS / FACULDADE</p>
 
-        <Draggable className="hero-kicker" label="Etiqueta editorial">
-          <span>EI,</span><br />
-          BIXO!<br />
-          OLHA<br />
-          AQUI
-        </Draggable>
+          <Draggable className="hero-kicker" label="Etiqueta editorial">
+            <span>EI,</span><br />
+            BIXO!<br />
+            OLHA<br />
+            AQUI
+          </Draggable>
 
-        <h1 className="hero-title" id="hero-title" aria-label="Prazer, somos seus veteranos">
-          <span className="line line-one">PRAZER,</span>
-          <span className="line line-two">SOMOS</span>
-          <span className="line line-three">SEUS VETS!</span>
-        </h1>
+          <h1 className="hero-title" id="hero-title" aria-label="Prazer, somos seus veteranos">
+            <span className="line line-one">PRAZER,</span>
+            <span className="line line-two">SOMOS</span>
+            <span className="line line-three">SEUS VETS!</span>
+          </h1>
 
-        <Draggable className="scribble-note" label="Nota manuscrita">
-          <span>sim, somos<br />nós mesmos</span>
-          <svg viewBox="0 0 150 65" aria-hidden="true">
-            <path d="M5 38C35 7 54 62 84 27c18-20 34 4 58-20M95 43c19-5 34 1 48 15" />
-          </svg>
-        </Draggable>
+          <Draggable className="scribble-note" label="Nota manuscrita">
+            <span>sim, somos<br />nós mesmos</span>
+            <svg viewBox="0 0 150 65" aria-hidden="true">
+              <path d="M5 38C35 7 54 62 84 27c18-20 34 4 58-20M95 43c19-5 34 1 48 15" />
+            </svg>
+          </Draggable>
+        </div>
 
         <div className="hero-bottom">
           <p>
@@ -276,7 +367,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="manifesto" id="manifesto">
+      <RevealSection className="manifesto" id="manifesto" revealClass="reveal-rise">
         <div className="marquee" aria-hidden="true">
           <div>
             ATENÇÃO, CALOUROS — SEUS VETERANOS ESTÃO AQUI —
@@ -285,56 +376,56 @@ export default function App() {
         </div>
 
         <div className="manifesto-grid">
-          <p className="section-number">[ 01 — ANTES DE TUDO ]</p>
+          <p className="section-number reveal-item" style={{ '--reveal-delay': '0.05s' } as React.CSSProperties}>[ 01 — ANTES DE TUDO ]</p>
 
-          <h2>
+          <h2 className="reveal-item" style={{ '--reveal-delay': '0.15s' } as React.CSSProperties}>
             CHEGARAM<br />
             OS SEUS<br />
             <em>VETERANOS!</em>
           </h2>
 
           <div className="manifesto-copy">
-            <p>
+            <p className="reveal-item" style={{ '--reveal-delay': '0.25s' } as React.CSSProperties}>
               Se vocês estão chegando agora na faculdade, está na hora de
               conhecer algumas das pessoas que já estavam por aqui.
             </p>
 
-            <p className="typewriter">
+            <p className="typewriter reveal-item" style={{ '--reveal-delay': '0.35s' } as React.CSSProperties}>
               Somos seus veteranos e preparamos essa apresentação para nos
               apresentarmos, mostrar nossas personalidade e histórias.
             </p>
 
-            <p>
+            <p className="reveal-item" style={{ '--reveal-delay': '0.45s' } as React.CSSProperties}>
               A ideia é simples: vocês conhecem a gente e depois decidem
               de quem querem ser bixos. Sem pressão... ou quase.
             </p>
 
-            <a href="#integrantes">
+            <a className="reveal-item" style={{ '--reveal-delay': '0.55s' } as React.CSSProperties} href="#integrantes">
               BORA CONHECER ESSA GALERA <span aria-hidden="true">↘</span>
             </a>
           </div>
 
-          <div className="black-star" aria-hidden="true">✦</div>
-          <p className="margin-scrawl">escolham<br />com sabedoria<br />ou não</p>
+          <div className="black-star reveal-spin" aria-hidden="true">✦</div>
+          <p className="margin-scrawl reveal-item" style={{ '--reveal-delay': '0.3s' } as React.CSSProperties}>escolham<br />com sabedoria<br />ou não</p>
         </div>
-      </section>
+      </RevealSection>
 
-      <section className="members-intro" id="integrantes">
-        <p>[ 02 — QUEM SOMOS NÓS? ]</p>
+      <RevealSection className="members-intro" id="integrantes" revealClass="reveal-slam">
+        <p className="reveal-item" style={{ '--reveal-delay': '0.05s' } as React.CSSProperties}>[ 02 — QUEM SOMOS NÓS? ]</p>
 
-        <h2>
+        <h2 className="reveal-item" style={{ '--reveal-delay': '0.15s' } as React.CSSProperties}>
           AGORA<br />
           <span>É A NOSSA</span><br />
           VEZ.
         </h2>
 
         <div>
-          <span> 5 VETERANOS. DIFERENTES PERSONALIDADES.</span>
-          <b>05 / 05</b>
+          <span className="reveal-item" style={{ '--reveal-delay': '0.3s' } as React.CSSProperties}> 5 VETERANOS. DIFERENTES PERSONALIDADES.</span>
+          <b className="reveal-item" style={{ '--reveal-delay': '0.4s' } as React.CSSProperties}>05 / 05</b>
         </div>
 
         <div className="intro-arrow" aria-hidden="true">↓</div>
-      </section>
+      </RevealSection>
 
       <div className="member-issues">
         {members.map((member, index) => (
@@ -346,18 +437,18 @@ export default function App() {
         ))}
       </div>
 
-      <section className="stories" id="memorias">
+      <RevealSection className="stories" id="memorias" revealClass="reveal-rise">
         <div className="stories-heading">
-          <p>[ 03 — FOTOS, HISTÓRIAS ]</p>
+          <p className="reveal-item" style={{ '--reveal-delay': '0.05s' } as React.CSSProperties}>[ 03 — FOTOS, HISTÓRIAS ]</p>
 
-          <h2>
+          <h2 className="reveal-item" style={{ '--reveal-delay': '0.15s' } as React.CSSProperties}>
             UM POUCO<br />
             <span>DE NOS.</span><br />
             
           </h2>
         </div>
 
-        <article className="feature-card">
+        <article className="feature-card reveal-item" style={{ '--reveal-delay': '0.25s' } as React.CSSProperties}>
           <div className="card-image memory-placeholder">
             <span>FOTOS DOS VETERANOS</span>
             <b>+</b>
@@ -374,7 +465,7 @@ export default function App() {
           </div>
         </article>
 
-        <article className="mini-card yellow-card">
+        <article className="mini-card yellow-card reveal-item" style={{ '--reveal-delay': '0.4s' } as React.CSSProperties}>
           <span>ARQUIVO 01</span>
           <strong>
             FOTOS<br />
@@ -384,7 +475,7 @@ export default function App() {
           <b className="card-plus">+</b>
         </article>
 
-        <article className="mini-card blue-card">
+        <article className="mini-card blue-card reveal-item" style={{ '--reveal-delay': '0.5s' } as React.CSSProperties}>
           <span>ARQUIVO 02</span>
           <strong>
             HISTÓRIAS<br />
@@ -393,47 +484,47 @@ export default function App() {
           </strong>
           <div className="sound-wave" aria-hidden="true">||||||||||||</div>
         </article>
-      </section>
+      </RevealSection>
 
-      <section className="collective-section">
+      <RevealSection className="collective-section" revealClass="reveal-rise">
         <div className="collective-heading">
-          <p>[ 04 — TODO JUNTO, MISTURADO ]</p>
-          <h2>
+          <p className="reveal-item" style={{ '--reveal-delay': '0.05s' } as React.CSSProperties}>[ 04 — TODO JUNTO, MISTURADO ]</p>
+          <h2 className="reveal-item" style={{ '--reveal-delay': '0.15s' } as React.CSSProperties}>
             A TURMA<br />
             <span>INTEIRA.</span>
           </h2>
-          <p className="collective-sub">
+          <p className="collective-sub reveal-item" style={{ '--reveal-delay': '0.3s' } as React.CSSProperties}>
             UM ÁLBUM DE RECORTES, FITAS E MOMENTOS QUE A GENTE
             JUNTOU NESSE TEMPO TODO.
           </p>
         </div>
 
         <CollectiveGallery photos={collectivePhotos} />
-      </section>
+      </RevealSection>
 
-      <section className="finale" id="final">
-        <div className="torn-label">AGORA É COM VOCÊS</div>
+      <RevealSection className="finale" id="final" revealClass="reveal-rise">
+        <div className="torn-label reveal-item" style={{ '--reveal-delay': '0.05s' } as React.CSSProperties}>AGORA É COM VOCÊS</div>
 
-        <p>[ CHEGOU A HORA DA ESCOLHA ]</p>
+        <p className="reveal-item" style={{ '--reveal-delay': '0.1s' } as React.CSSProperties}>[ CHEGOU A HORA DA ESCOLHA ]</p>
 
-        <h2>
+        <h2 className="reveal-item" style={{ '--reveal-delay': '0.2s' } as React.CSSProperties}>
           E AÍ,<br />
           JÁ SABE<br />
           <span>DE QUEM?</span>
         </h2>
 
         <div className="finale-copy">
-          <p>
+          <p className="reveal-item" style={{ '--reveal-delay': '0.35s' } as React.CSSProperties}>
             Agora que vocês já conheceram um pouco da gente, chegou a
             hora de escolher.
           </p>
 
-          <p>
+          <p className="reveal-item" style={{ '--reveal-delay': '0.45s' } as React.CSSProperties}>
             Pensem bem, conversem entre vocês e escolham com carinho.
             Afinal, essa relação está só começando!
           </p>
 
-          <a className="back-to-top" href="#top">
+          <a className="back-to-top reveal-item" style={{ '--reveal-delay': '0.55s' } as React.CSSProperties} href="#top">
             REVER A APRESENTAÇÃO <span aria-hidden="true">↑</span>
           </a>
         </div>
@@ -455,7 +546,7 @@ export default function App() {
 
           <span>© 2026</span>
         </footer>
-      </section>
+      </RevealSection>
     </main>
   )
 }

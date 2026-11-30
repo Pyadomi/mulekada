@@ -40,6 +40,93 @@
   overflow: hidden;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  z-index: 100;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  width: var(--scroll-progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, var(--acid), var(--orange) 50%, var(--blue));
+  border-right: 2px solid var(--ink);
+  transition: width .05s linear;
+}
+
+.hero-parallax-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.scroll-reveal .reveal-item {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.scroll-reveal.is-revealed .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal.reveal-rise {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.scroll-reveal.reveal-rise.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal.reveal-slam {
+  opacity: 0;
+  transform: translateY(60px) skewY(1.5deg);
+  transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.scroll-reveal.reveal-slam.is-revealed {
+  opacity: 1;
+  transform: translateY(0) skewY(0);
+}
+
+.scroll-reveal.reveal-spin {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.3);
+  transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--reveal-delay, 0.2s);
+}
+.scroll-reveal.is-revealed .reveal-spin {
+  opacity: 1;
+  transform: rotate(12deg) scale(1);
+}
+
+.collective-scrapbook .reveal-scatter {
+  opacity: 0;
+  transform: translateY(80px) scale(0.7) rotate(calc(var(--scrap-rotate) - 15deg));
+  transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.collective-scrapbook.is-revealed .reveal-scatter {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(var(--scrap-rotate));
+}
+
+.manifesto .marquee {
+  transform: rotate(-1.5deg) scale(1.02) translateX(-20px);
+  opacity: 0;
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+}
+.manifesto.is-revealed .marquee {
+  transform: rotate(-1.5deg) scale(1.02) translateX(0);
+  opacity: 1;
+}
+
 .topbar {
   height: 84px;
   padding: 0 3.2vw;
@@ -1464,4 +1551,12 @@ footer div { display: flex; gap: 20px; text-decoration: underline; }
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+  .scroll-reveal, .scroll-reveal .reveal-item, .scroll-reveal.reveal-rise,
+  .scroll-reveal.reveal-slam, .scroll-reveal.reveal-spin,
+  .collective-scrapbook .reveal-scatter, .manifesto .marquee {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-parallax-layer { transform: none !important; }
+  .scroll-progress { display: none; }
 }

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { type ResenhaPhoto } from './members'
 
 type Scrap = {
@@ -29,15 +30,33 @@ const shapes: Record<Scrap['shape'], string> = {
 }
 
 export function CollectiveGallery({ photos }: { photos: ResenhaPhoto[] }) {
+  const scrapbookRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = scrapbookRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed')
+          observer.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.1 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="collective-scrapbook" aria-label="Fotos dos veteranos juntos">
+    <div ref={scrapbookRef} className="collective-scrapbook scroll-reveal" aria-label="Fotos dos veteranos juntos">
       <span className="scrap-ribbon">RETratos da turma</span>
       {photos.map((photo, i) => {
         const scrap = layout[i % layout.length]
         return (
           <figure
             key={`${photo.src}-${i}`}
-            className="scrap-photo"
+            className="scrap-photo reveal-scatter"
             style={{
               top: scrap.top,
               left: scrap.left,
@@ -45,6 +64,7 @@ export function CollectiveGallery({ photos }: { photos: ResenhaPhoto[] }) {
               zIndex: scrap.z,
               '--scrap-rotate': `${scrap.rotate}deg`,
               '--scrap-shape': shapes[scrap.shape],
+              '--reveal-delay': `${0.1 + i * 0.12}s`,
             } as React.CSSProperties}
           >
             <i className="scrap-tape" aria-hidden="true" />
