@@ -6,6 +6,100 @@ import { CollectiveGallery } from './CollectiveGallery'
 
 type Position = { x: number; y: number }
 
+type CursorMode = 'default' | 'text' | 'photo' | 'drag' | 'hidden'
+
+function useCustomCursor() {
+  const [pos, setPos] = useState<Position>({ x: -100, y: -100 })
+  const [mode, setMode] = useState<CursorMode>('hidden')
+  const [clicking, setClicking] = useState(false)
+  const rafRef = useRef<number | null>(null)
+  const targetRef = useRef<Position>({ x: -100, y: -100 })
+  const posRef = useRef<Position>({ x: -100, y: -100 })
+
+  useEffect(() => {
+    const finePointer = window.matchMedia('(pointer: fine)').matches
+    if (!finePointer) return
+
+    const onMove = (e: MouseEvent) => {
+      targetRef.current = { x: e.clientX, y: e.clientY }
+      setMode((prev) => (prev === 'hidden' ? 'default' : prev))
+    }
+    const onDown = () => setClicking(true)
+    const onUp = () => setClicking(false)
+    const onLeave = () => setMode('hidden')
+    const onEnter = () => setMode('default')
+    const onOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+      const interactive = target.closest(
+        '.manifesto-copy p, .manifesto-copy a, .manifesto h2, .manifesto em, .manifesto .typewriter, .margin-scrawl, .manifesto-copy, .member-copy-placeholder, .finale-copy p, .feature-card .card-copy p, .member-quote, .member-quote span, .finale h2, .stories-heading h2, .collective-heading h2, .collective-sub, .members-intro h2, .members-intro p',
+      )
+      const photo = target.closest(
+        '.member-photo-image, .resenha-slide img, .scrap-photo img, .card-image img, .detail-image, .member-photo, .cutout-one, .cutout-two, .scrap-photo',
+      )
+      const draggable = target.closest('.draggable')
+      const button = target.closest('button, a, .menu-button, .remix-button, .nav a')
+
+      if (photo) setMode('photo')
+      else if (interactive) setMode('text')
+      else if (draggable) setMode('drag')
+      else if (button) setMode('default')
+      else setMode('default')
+    }
+
+    const tick = () => {
+      const dx = targetRef.current.x - posRef.current.x
+      const dy = targetRef.current.y - posRef.current.y
+      posRef.current.x += dx * 0.22
+      posRef.current.y += dy * 0.22
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        setPos({ x: posRef.current.x, y: posRef.current.y })
+      }
+      rafRef.current = requestAnimationFrame(tick)
+    }
+    rafRef.current = requestAnimationFrame(tick)
+
+    window.addEventListener('mousemove', onMove, { passive: true })
+    window.addEventListener('mouseover', onOver, { passive: true })
+    window.addEventListener('mousedown', onDown)
+    window.addEventListener('mouseup', onUp)
+    document.addEventListener('mouseleave', onLeave)
+    document.addEventListener('mouseenter', onEnter)
+
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseover', onOver)
+      window.removeEventListener('mousedown', onDown)
+      window.removeEventListener('mouseup', onUp)
+      document.removeEventListener('mouseleave', onLeave)
+      document.removeEventListener('mouseenter', onEnter)
+    }
+  }, [])
+
+  return { pos, mode, clicking }
+}
+
+function CustomCursor() {
+  const { pos, mode, clicking } = useCustomCursor()
+
+  return (
+    <div
+      className={`custom-cursor cursor-mode-${mode} ${clicking ? 'is-clicking' : ''}`}
+      aria-hidden="true"
+      style={{ '--cursor-x': `${pos.x}px`, '--cursor-y': `${pos.y}px` } as React.CSSProperties}
+    >
+      <div className="cursor-dot" />
+      <div className="cursor-ring" />
+      <div className="cursor-label">
+        {mode === 'text' && 'LER'}
+        {mode === 'photo' && 'VER'}
+        {mode === 'drag' && 'ARRASTAR'}
+      </div>
+    </div>
+  )
+}
+
 function useScrollReveal() {
   const ref = useRef<HTMLElement | null>(null)
   useEffect(() => {
@@ -281,7 +375,9 @@ export default function App() {
   const heroParallax = useScrollParallax(-0.15)
 
   return (
-    <main className={`site-shell ${remixed ? 'is-remixed' : ''}`}>
+    <>
+      <CustomCursor />
+      <main className={`site-shell ${remixed ? 'is-remixed' : ''}`}>
       <div className="scroll-progress" aria-hidden="true" style={{ '--scroll-progress': `${scrollProgress * 100}%` } as React.CSSProperties}>
         <div className="scroll-progress-bar" />
       </div>
@@ -548,5 +644,6 @@ export default function App() {
         </footer>
       </RevealSection>
     </main>
+    </>
   )
 }
